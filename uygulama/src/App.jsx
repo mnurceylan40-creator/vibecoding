@@ -9,11 +9,16 @@ import TalepKarti from './components/TalepKarti.jsx';
 export default function App() {
   const [talepler, setTalepler] = useState([]);
 
+  function talepEkle(yeniTalep) {
+    setTalepler((mevcutTalepler) => [...mevcutTalepler, yeniTalep]);
+  }
+
   return (
     <main className="uygulama">
       <Baslik />
       <OzetSayac talepler={talepler} />
-      <TalepFormu setTalepler={setTalepler} />
+      <TalepFormu onTalepEkle={talepEkle} />
+      <p>Kayıtlı talep: {talepler.length}</p>
       <TalepListesi talepler={talepler} />
       <TalepKarti />
     </main>

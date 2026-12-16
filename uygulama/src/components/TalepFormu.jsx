@@ -1,5 +1,115 @@
-import React from 'react';
+import React, { useState } from 'react';
 
-export default function TalepFormu() {
-  return <h2>TalepFormu</h2>;
+const bosForm = {
+  camiAdi: '',
+  mahalle: '',
+  arizaTuru: '',
+  oncelik: 'Normal',
+  aciklama: '',
+};
+
+function bugununTarihi() {
+  const bugun = new Date();
+  const yil = bugun.getFullYear();
+  const ay = String(bugun.getMonth() + 1).padStart(2, '0');
+  const gun = String(bugun.getDate()).padStart(2, '0');
+
+  return `${yil}-${ay}-${gun}`;
+}
+
+export default function TalepFormu({ onTalepEkle }) {
+  const [form, setForm] = useState({ ...bosForm });
+
+  function alanDegistir(event) {
+    const { name, value } = event.target;
+    setForm((oncekiForm) => ({ ...oncekiForm, [name]: value }));
+  }
+
+  function talepGonder(event) {
+    event.preventDefault();
+
+    onTalepEkle({
+      id: crypto.randomUUID(),
+      ...form,
+      tarih: bugununTarihi(),
+      durum: 'Bekliyor',
+    });
+
+    setForm({ ...bosForm });
+  }
+
+  return (
+    <section>
+      <h2>TalepFormu</h2>
+      <form onSubmit={talepGonder}>
+        <div>
+          <label htmlFor="camiAdi">Caminin adı</label>
+          <input
+            id="camiAdi"
+            name="camiAdi"
+            type="text"
+            value={form.camiAdi}
+            onChange={alanDegistir}
+          />
+        </div>
+
+        <div>
+          <label htmlFor="mahalle">Mahalle</label>
+          <input
+            id="mahalle"
+            name="mahalle"
+            type="text"
+            value={form.mahalle}
+            onChange={alanDegistir}
+          />
+        </div>
+
+        <div>
+          <label htmlFor="arizaTuru">Arıza türü</label>
+          <select
+            id="arizaTuru"
+            name="arizaTuru"
+            value={form.arizaTuru}
+            onChange={alanDegistir}
+          >
+            <option value="">Seçiniz</option>
+            <option value="Elektrik">Elektrik</option>
+            <option value="Su ve tesisat">Su ve tesisat</option>
+            <option value="Isıtma">Isıtma</option>
+            <option value="Ses sistemi">Ses sistemi</option>
+            <option value="Çatı ve yapı">Çatı ve yapı</option>
+            <option value="Diğer">Diğer</option>
+          </select>
+        </div>
+
+        <div>
+          <label htmlFor="oncelik">Öncelik</label>
+          <select
+            id="oncelik"
+            name="oncelik"
+            value={form.oncelik}
+            onChange={alanDegistir}
+          >
+            <option value="Acil">Acil</option>
+            <option value="Normal">Normal</option>
+            <option value="Düşük">Düşük</option>
+          </select>
+        </div>
+
+        <div>
+          <label htmlFor="aciklama">Açıklama</label>
+          <textarea
+            id="aciklama"
+            name="aciklama"
+            maxLength={300}
+            value={form.aciklama}
+            onChange={alanDegistir}
+          />
+          <p>{form.aciklama.length}/300 karakter</p>
+        </div>
+
+        <button type="submit">Talebi ekle</button>
+      </form>
+    </section>
+  );
 }
