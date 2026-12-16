@@ -19,18 +19,33 @@ function bugununTarihi() {
 
 export default function TalepFormu({ onTalepEkle }) {
   const [form, setForm] = useState({ ...bosForm });
+  const [uyari, setUyari] = useState('');
 
   function alanDegistir(event) {
     const { name, value } = event.target;
-    setForm((oncekiForm) => ({ ...oncekiForm, [name]: value }));
+    const guncelDeger = name === 'aciklama' ? value.slice(0, 300) : value;
+    setForm((oncekiForm) => ({ ...oncekiForm, [name]: guncelDeger }));
   }
 
   function talepGonder(event) {
     event.preventDefault();
 
+    const camiAdi = form.camiAdi.trim();
+    const mahalle = form.mahalle.trim();
+    const arizaTuru = form.arizaTuru.trim();
+
+    if (!camiAdi || !mahalle || !arizaTuru) {
+      setUyari('Uyarı: Lütfen caminin adını, mahalleyi ve arıza türünü girin.');
+      return;
+    }
+
+    setUyari('');
     onTalepEkle({
       id: crypto.randomUUID(),
       ...form,
+      camiAdi,
+      mahalle,
+      arizaTuru,
       tarih: bugununTarihi(),
       durum: 'Bekliyor',
     });
@@ -43,32 +58,35 @@ export default function TalepFormu({ onTalepEkle }) {
       <h2>TalepFormu</h2>
       <form onSubmit={talepGonder}>
         <div>
-          <label htmlFor="camiAdi">Caminin adı</label>
+          <label htmlFor="camiAdi">Caminin adı *</label>
           <input
             id="camiAdi"
             name="camiAdi"
             type="text"
+            aria-required="true"
             value={form.camiAdi}
             onChange={alanDegistir}
           />
         </div>
 
         <div>
-          <label htmlFor="mahalle">Mahalle</label>
+          <label htmlFor="mahalle">Mahalle *</label>
           <input
             id="mahalle"
             name="mahalle"
             type="text"
+            aria-required="true"
             value={form.mahalle}
             onChange={alanDegistir}
           />
         </div>
 
         <div>
-          <label htmlFor="arizaTuru">Arıza türü</label>
+          <label htmlFor="arizaTuru">Arıza türü *</label>
           <select
             id="arizaTuru"
             name="arizaTuru"
+            aria-required="true"
             value={form.arizaTuru}
             onChange={alanDegistir}
           >
@@ -105,11 +123,15 @@ export default function TalepFormu({ onTalepEkle }) {
             value={form.aciklama}
             onChange={alanDegistir}
           />
-          <p>{form.aciklama.length}/300 karakter</p>
+          <p>{form.aciklama.length}/300 karakter. Kişi adı ve telefon yazmayın.</p>
         </div>
 
         <button type="submit">Talebi ekle</button>
       </form>
+
+      <div role="alert" aria-live="assertive">
+        {uyari && <p>{uyari}</p>}
+      </div>
     </section>
   );
 }
