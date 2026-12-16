@@ -4,7 +4,6 @@ import Baslik from './components/Baslik.jsx';
 import OzetSayac from './components/OzetSayac.jsx';
 import TalepFormu from './components/TalepFormu.jsx';
 import TalepListesi from './components/TalepListesi.jsx';
-import TalepKarti from './components/TalepKarti.jsx';
 
 export default function App() {
   const [talepler, setTalepler] = useState([]);
@@ -18,9 +17,7 @@ export default function App() {
       <Baslik />
       <OzetSayac talepler={talepler} />
       <TalepFormu onTalepEkle={talepEkle} />
-      <p>Kayıtlı talep: {talepler.length}</p>
       <TalepListesi talepler={talepler} />
-      <TalepKarti />
     </main>
   );
 }
