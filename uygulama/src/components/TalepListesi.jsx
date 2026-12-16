@@ -7,7 +7,7 @@ const ONCELIK_SIRASI = {
   Düşük: 2,
 };
 
-export default function TalepListesi({ talepler = [] }) {
+export default function TalepListesi({ talepler = [], onDurumDegistir }) {
   const siraliTalepler = [...talepler]
     .map((talep, sira) => ({ talep, sira }))
     .sort((a, b) => {
@@ -31,7 +31,11 @@ export default function TalepListesi({ talepler = [] }) {
       ) : (
         <div>
           {siraliTalepler.map((talep) => (
-            <TalepKarti key={talep.id} talep={talep} />
+            <TalepKarti
+              key={talep.id}
+              talep={talep}
+              onDurumDegistir={onDurumDegistir}
+            />
           ))}
         </div>
       )}

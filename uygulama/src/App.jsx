@@ -12,12 +12,25 @@ export default function App() {
     setTalepler((mevcutTalepler) => [...mevcutTalepler, yeniTalep]);
   }
 
+  function durumDegistir(talepId) {
+    setTalepler((mevcutTalepler) =>
+      mevcutTalepler.map((talep) =>
+        talep.id === talepId
+          ? {
+              ...talep,
+              durum: talep.durum === 'Tamamlandı' ? 'Bekliyor' : 'Tamamlandı',
+            }
+          : talep
+      )
+    );
+  }
+
   return (
     <main className="uygulama">
       <Baslik />
       <OzetSayac talepler={talepler} />
       <TalepFormu onTalepEkle={talepEkle} />
-      <TalepListesi talepler={talepler} />
+      <TalepListesi talepler={talepler} onDurumDegistir={durumDegistir} />
     </main>
   );
 }
